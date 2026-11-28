@@ -158,7 +158,7 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
 .reltbl .go3 button { padding: 4px 8px; font-size: 12px; }
 
 body[data-view="all"] .vw:not(.in-all) { display: none !important; }
-body[data-view="all"] .wrap { max-width: 1880px; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "hd hd" "tb tb" "cn cn" "lk lk" "s1 s2" "s1 s3" "ft ft"; align-items: start; }
+body[data-view="all"] .wrap { max-width: 1880px; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "hd hd" "tb tb" "st st" "cn cn" "s1 s2" "s1 s3" "lk lk" "ft ft"; gap: 14px; align-items: start; }
 body[data-view="all"] .wrap > header { grid-area: hd; }
 body[data-view="all"] .wrap > .tabs { grid-area: tb; }
 body[data-view="all"] .wrap > .console { grid-area: cn; }
@@ -169,7 +169,7 @@ body[data-view="all"] .wrap > .grav { grid-area: s3; }
 body[data-view="all"] #layout > details, body[data-view="all"] .grav > header, body[data-view="all"] .grav > section, body[data-view="all"] .grav > details,
 body[data-view="all"] .grav > .console > .row { display: none !important; }
 body[data-view="all"] .grav > .console { padding: 0; background: none; border: 0; box-shadow: none; }
-body[data-view="all"] .grav > .console > .cap { margin: 0; font-size: 13px; }
+body[data-view="all"] .grav > .console { display: none !important; }
 body[data-view="all"] .grav { display: grid; gap: 8px; }
 body[data-view="all"] .scroller svg, body[data-view="all"] #sv2 { min-width: 0 !important; }
 .pnlHead { display: grid; gap: 4px; margin: 0 0 8px; padding: 8px 12px; border: 1px solid var(--shell-hi); border-radius: 10px; background: var(--shell); transition: border-color .3s, box-shadow .3s; }
@@ -181,7 +181,27 @@ body[data-view="all"] .scroller svg, body[data-view="all"] #sv2 { min-width: 0 !
 .pnlHead.flash.warn { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(243,178,62,.35), 0 0 24px rgba(243,178,62,.3); }
 @media (prefers-reduced-motion: reduce) { .pnlHead { transition: none; } }
 body[data-view="all"] #sub2, body[data-view="all"] figure.in-sim figcaption { display: none !important; }
-@media (max-width: 1100px) { body[data-view="all"] .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hd" "tb" "cn" "lk" "s1" "s2" "s3" "ft"; } }
+@media (max-width: 1100px) { body[data-view="all"] .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hd" "tb" "st" "cn" "s1" "s2" "s3" "lk" "ft"; } }
+
+body[data-view="all"] .wrap > .story { grid-area: st; }
+.story { background: linear-gradient(180deg, #10202c, #0b1016); border: 1px solid var(--cyan); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; }
+.stHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.stHead b { font-size: 16px; }
+.stPlace { font: 600 13px/1 var(--f-mono); color: var(--cyan); margin-left: auto; }
+.stChips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.stChips li { font: 500 12px/1 var(--f-body); color: var(--dim); border: 1px solid var(--shell-hi); border-radius: 999px; padding: 6px 12px; }
+.stChips li.done { color: var(--green); border-color: #2a6b47; }
+.stChips li.on { color: #03121a; background: var(--cyan); border-color: var(--cyan); font-weight: 700; }
+.stText { margin: 0; font-size: 17px; line-height: 1.6; min-height: 3.2em; color: var(--fg); }
+
+body[data-view="all"] .wrap > header > h1, body[data-view="all"] .wrap > header > p.lead { display: none !important; }
+body[data-view="all"] .wrap > .console { padding: 10px 14px; gap: 8px; }
+body[data-view="all"] .wrap > .console > .row:nth-of-type(3), body[data-view="all"] .wrap > .console > .cap { display: none !important; }
+body[data-view="all"] .story { padding: 10px 14px; gap: 8px; }
+body[data-view="all"] .stText { min-height: 0; font-size: 16px; }
+
+body[data-view="all"] .story { position: sticky; top: 0; z-index: 40; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+body[data-view="all"] #layout .note, body[data-view="all"] #layout > p { display: none !important; }
 
 .sep { width: 1px; height: 24px; background: var(--rule); }
 
@@ -205,8 +225,7 @@ body[data-view="all"] #sub2, body[data-view="all"] figure.in-sim figcaption { di
   <header>
     <div class="brand"><img src="data:image/png;base64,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" alt="AI CRAFT Kenscafe" width="44" height="44"><div class="eyebrow">AI-Copilot 自動運転支援 · Demo package</div></div>
     <h1 class="vw in-all">①②③ 同時表示デモ</h1>
-    <p class="lead vw in-all">連携シミュレーター・車両システム配置図・データグラビティを1画面に並べました。どれか1つのシナリオを再生すると、3つの画面が同時に動きます。</p>
-    <div class="row vw in-all"><button type="button" class="go" data-full="voice">▶ 通しデモ（ナレーションあり）</button><button type="button" data-full="mute">▶ 通しデモ（字幕のみ）</button></div>
+    <p class="lead vw in-all">連携シミュレーター・車両システム配置図・データグラビティを1画面に並べ、3つの画面のストーリーを1本にまとめた総合シナリオで動かします。</p>
     <h1 class="vw in-sim">自動運転 × 外部AI-Copilot 連携シミュレーター</h1>
     <h1 class="vw in-layout">車両システム配置図</h1>
     <p class="lead vw in-layout">連携シミュレーターと同じシナリオを再生しながら、車のどの部分がいまどんな状態かを真上から見る画面です。上の操作でシナリオの切り替え・割り込みができます。</p>
@@ -1692,6 +1711,10 @@ window.__simCtl = {
   get SC(){ return SC; }, get S(){ return S; },
   load(id){ const sc = SCN.find(x=>x.id===id); if (!sc || (SC && SC.id===id)) return; fullRun = false; reset(sc); running = false; updatePlay(); },
   play(){ running = true; updatePlay(); },
+  storyLoad(id){ const sc = SCN.find(x=>x.id===id); if (!sc) return; fullRun = false; contPlay = false; autoPlay = true; $('btnCont').setAttribute('aria-pressed','false'); $('btnAuto').setAttribute('aria-pressed','true'); reset(sc); running = false; updatePlay(); },
+  say(t){ say(t); },
+  get busy(){ return speaking || sayQ.length > 0; },
+  get ended(){ return S.t >= SC.dur && !speaking && !sayQ.length; },
   enableVoice(){ if (!voiceOn) $('btnVoice').click(); }
 };
 reset(SCN[0]);
@@ -2120,4 +2143,102 @@ update();
 
 <style>.tabs a.home{color:var(--cyan);margin-right:6px}</style>
 <script>if(/[?&]full\b/.test(location.search)){setTimeout(()=>{const b=document.querySelector('button[data-full="mute"]');b&&b.click();},400);}</script>
+<script>(function(){
+const $ = id => document.getElementById(id);
+const sim = window.__simCtl, dg = () => window.__dg;
+const STORY = {
+  title: '総合シナリオ：配送車の一日 ― 都市の物流センターから山あいの集落へ',
+  scenes: [
+    {key:'0', chip:'出発', place:'物流センター', time:'7:00', setup:{preset:'N', es:1},
+     say:['朝7時。レベル4の自動運転の配送車が、都市の物流センターから山あいの集落へ向かいます。',
+          '①は車内の乗員が見るコックピット、②は車の中のシステム、③は車の外でデータを処理する外部AIの裏側です。3つの画面で、ひとつの移動を最初から最後まで追いかけます。']},
+    {key:'A', chip:'A 工事規制', place:'高速道路', time:'8:10', setup:{es:1},
+     say:['高速道路に入りました。③では、路側センサーと工事のV2X情報が、高速道路のエッジで前処理されています。','この材料から外部AIが車線変更を提案し、①で乗員が承認、②の車載ADが安全を確かめてから実行します。'],
+     end:['データの発生から提案まで、およそ0.1秒。3つの画面が1つの判断でつながりました。']},
+    {key:'B', chip:'B 豪雨', place:'高速道路', time:'9:00', setup:{es:1},
+     say:['天気が急に崩れます。③では気象レーダーと車両の映像データが一気に増え、エッジと地域DCの負荷が上がります。','①の減速と退避の提案、②のカメラとLiDARの劣化に注目してください。'],
+     end:['センサーが劣化しても、運転の交代と退避で安全を保ちました。']},
+    {key:'C', chip:'C 通信途絶', place:'山あいのトンネル', time:'9:40', setup:{es:1},
+     say:['山に近づき、トンネルで5Gが途絶えます。③では高速道路の回線が細くなり、外部AIの処理結果は車に届きません。','それでも②の車載ADは、自分だけで安全に走り続けます。外部AIは助言役で、なくても車は止まりません。'],
+     end:['通信が戻ると、外部AIは最新の状況から提案を再開しました。']},
+    {key:'D', chip:'D 市街地', place:'途中の町', time:'10:30', setup:{es:1},
+     say:['途中の町で、荷下ろし中のトラックが車線をふさいでいます。③では交差点カメラの映像を都市のエッジと地域DCで処理し、対向車の切れ目を探します。','中央線をはみ出す提案なので、自動運転のままでも①の乗員の承認が必ず要ります。'],
+     end:['決めたのは乗員、確かめたのは車載AD、材料を集めたのは外部AIです。']},
+    {key:'E', chip:'E 山道', place:'山道', time:'11:20', setup:{es:1},
+     say:['最後は、すれ違いのできない山道です。③を見てください。山間部はエッジも回線も小さく、カーブのセンサーの処理があふれて、遅延要件を満たせません。'],
+     act:{es:2, say:['そこで運用者が、山間部のエッジの計算資源を2倍に増強しました。根拠データが間に合うようになり、外部AIは待避と後退を提案できます。']},
+     end:['対向のトラックとすれ違い、集落に到着しました。']},
+    {key:'Z', chip:'まとめ', place:'③ 振り返り', time:'12:00', setup:{preset:'N', es:1},
+     say:[]}
+  ]
+};
+let run = 0, voice = false, cur = -1;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const alive = id => id === run;
+function bar(){ return $('story'); }
+function setChip(i){ cur = i; bar().querySelectorAll('.stChips li').forEach((li,k) => { li.className = k < i ? 'done' : k === i ? 'on' : ''; }); const s = STORY.scenes[i]; $('stPlace').textContent = s ? `${s.time} ・ ${s.place}` : ''; }
+function setText(t){ $('stText').textContent = t; }
+async function narrate(id, t){
+  setText(t);
+  if (voice){ sim.say(t); await sleep(300); while (alive(id) && sim.busy) await sleep(200); await sleep(400); }
+  else { await sleep((t.length * 0.13 + 2.6) * 1000); }
+}
+function cfg(p){ const d = dg(); if (!d) return; const q = {...p}; if ('es' in q){ q.edgeScale = q.es; delete q.es; } d.cfg = {...d.cfg, ...q}; }
+async function play(withVoice){
+  const id = ++run; voice = withVoice;
+  sim.pause(); if (voice) sim.enableVoice();
+  bar().classList.add('running'); $('stStop').hidden = false;
+  const f = document.querySelector('figure.in-sim'); if (f) window.scrollTo({top: Math.max(0, f.getBoundingClientRect().top + scrollY - bar().offsetHeight - 12), behavior: 'smooth'});
+  for (let i = 0; i < STORY.scenes.length; i++){
+    if (!alive(id)) return;
+    const s = STORY.scenes[i]; setChip(i);
+    if (s.key !== '0' && s.key !== 'Z'){ sim.storyLoad(s.key); }
+    cfg({policy:'gravity', ...s.setup});
+    for (const t of s.say){ if (!alive(id)) return; await narrate(id, t); }
+    if (s.act){ cfg({es: s.act.es}); for (const t of s.act.say){ if (!alive(id)) return; await narrate(id, t); } }
+    if (s.key === 'Z'){ await finale(id); continue; }
+    if (s.key === '0') continue;
+    setText(`${s.chip}：再生中（①の字幕と、3画面の見出しを見てください）`);
+    sim.play();
+    await sleep(500);
+    while (alive(id) && !sim.ended) await sleep(300);
+    if (!alive(id)) return;
+    for (const t of (s.end || [])){ if (!alive(id)) return; await narrate(id, t); }
+  }
+  if (!alive(id)) return;
+  setChip(STORY.scenes.length); setText('総合シナリオはここまでです。各画面を自由に操作して試せます。');
+  bar().classList.remove('running'); $('stStop').hidden = true;
+}
+async function finale(id){
+  const d = dg(); if (!d) return;
+  const n = p => d.compute({preset:'E', policy:p, load:1, edgeScale:1}).okCount;
+  const c = n('cloud'), e = n('edge'), g = n('gravity'), g2 = d.compute({preset:'E', policy:'gravity', load:1, edgeScale:2}).okCount;
+  cfg({preset:'E', policy:'cloud', es:1});
+  await narrate(id, `③で、山道の場面を配置方針ごとに比べます。すべてを中央クラウドに集めると、遅延要件を満たせたデータは10本中${c}本です。`);
+  if (!alive(id)) return; cfg({policy:'edge'});
+  await narrate(id, `エッジを優先すると${e}本。ただし小さな山間部のエッジはすぐにあふれます。`);
+  if (!alive(id)) return; cfg({policy:'gravity'});
+  await narrate(id, g > e ? `データの重さと遅延の厳しさで置き場所を決めるデータグラビティでは${g}本。さらにエッジを増強すれば${g2}本すべてを満たします。` : `データの重さと遅延の厳しさで置き場所を決めるデータグラビティでも、山間部のエッジが小さいままでは${g}本。データの近くに計算資源を足すと、${g2}本すべてを満たします。`);
+  if (!alive(id)) return; cfg({es:2});
+  await sleep(2500);
+  if (!alive(id)) return; cfg({preset:'N', es:1});
+  await narrate(id, 'データは生まれた場所の近くで前処理し、判断の材料だけを外部AIへ。車は最後まで自分で安全を確かめ、乗員が決める。これが自動運転車と外部AI-Copilotの役割分担です。');
+}
+function stop(){ run++; bar().classList.remove('running'); $('stStop').hidden = true; setText('停止しました。「総合シナリオを再生」でもう一度始められます。'); }
+// build UI
+const el = document.createElement('section');
+el.id = 'story'; el.className = 'vw in-all story'; el.setAttribute('aria-label', '総合シナリオ');
+el.innerHTML = `<div class="stHead"><span class="lbl">Story</span><b>${STORY.title}</b><span id="stPlace" class="stPlace"></span></div>
+  <ol class="stChips">${STORY.scenes.map(s => `<li>${s.chip}</li>`).join('')}</ol>
+  <p id="stText" class="stText" aria-live="polite">「総合シナリオを再生」を押すと、3つの画面のストーリーを1本にまとめた移動を、最初から最後まで自動で再生します（約12分）。</p>
+  <div class="row"><button type="button" class="go" id="stVoice">▶ 総合シナリオを再生（ナレーションあり）</button><button type="button" id="stMute">▶ 総合シナリオを再生（字幕のみ）</button><button type="button" id="stStop" hidden>■ 停止</button></div>`;
+const anchor = document.querySelector('.wrap > .tabs'); anchor.after(el);
+$('stVoice').onclick = () => play(true);
+$('stMute').onclick = () => play(false);
+$('stStop').onclick = stop;
+new MutationObserver(() => { if (document.body.dataset.view !== 'all' && bar().classList.contains('running')) stop(); }).observe(document.body, {attributes:true, attributeFilter:['data-view']});
+window.__story = {play, stop, get scene(){ return cur; }, STORY};
+if (/[?&]story\b/.test(location.search) && document.body.dataset.view === 'all') setTimeout(() => play(false), 600);
+})();
+</script>
 </body></html>
