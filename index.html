@@ -76,14 +76,14 @@ footer { text-align:center; font:400 12px/1 var(--f-mono); color:var(--dim); let
   <section aria-label="各画面へ直接" class="three">
     <a href="demo.html#sim"><span class="k">① SIMULATOR</span><b>連携シミュレーター</b><span>シナリオA〜Eを自動再生。提案と承認、6画面のダッシュボード。</span></a>
     <a href="demo.html#layout"><span class="k">② VEHICLE LAYOUT</span><b>車両システム配置図</b><span>センサー・車載AD・通信が、いまどんな状態かを真上から。</span></a>
-    <a href="demo.html#gravity"><span class="k">③ DATA GRAVITY</span><b>データグラビティ</b><span>外部データをエッジ・地域DC・クラウドのどこで処理するか。</span></a>
+    <a href="demo.html#gravity"><span class="k">③ DATA GRAVITY / POWER</span><b>データグラビティ/電力最適化</b><span>外部データをエッジ・地域DC・クラウドのどこで処理するか。その電力を再エネでどこまでまかなえるか。</span></a>
     <a href="multiview.html"><span class="k">①②③ ALL-IN-ONE</span><b>3画面 同時表示 ・ 総合シナリオ</b><span>3つの画面のストーリーを1本にまとめた「配送車の一日」を、1ページで同時に再生します。</span></a>
   </section>
 </div>
 <footer>Copyright © Kenscafe</footer>
 <script>
 (function(){
-  const CH = [[0,'タイトル',''],[6.5,'はじめに','タブ・通しデモ・関係図・対応表'],[84.3,'① 連携シミュレーター','再生操作・台本・割り込み・Linked帯・承認'],[208,'② 車両システム配置図','通信を切ったときの見え方'],[250.1,'③ データグラビティ','山道でエッジを増強すると'],[333.6,'通しデモ','ボタン1つで最後まで'],[359,'まとめ','オフライン版と注意点']];
+  const CH = [[0,'タイトル',''],[6.5,'はじめに','タブ・通しデモ・関係図・対応表'],[84.3,'① 連携シミュレーター','再生操作・台本・割り込み・Linked帯・承認'],[208,'② 車両システム配置図','通信を切ったときの見え方'],[250.1,'③ データグラビティ/電力最適化','山道でエッジを増強すると'],[333.6,'通しデモ','ボタン1つで最後まで'],[359,'まとめ','オフライン版と注意点']];
   const v = document.getElementById('vid'), ol = document.getElementById('chap');
   const fmt = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
   CH.forEach(([t,n,d],i) => { const li = document.createElement('li'); const b = document.createElement('button'); b.type='button';
