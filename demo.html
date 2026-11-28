@@ -157,6 +157,28 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
 .reltbl .go3 { display: flex; gap: 4px; }
 .reltbl .go3 button { padding: 4px 8px; font-size: 12px; }
 
+body[data-view="all"] .vw:not(.in-all) { display: none !important; }
+body[data-view="all"] .wrap { max-width: 1880px; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas: "hd hd" "tb tb" "cn cn" "lk lk" "s1 s2" "s1 s3" "ft ft"; align-items: start; }
+body[data-view="all"] .wrap > header { grid-area: hd; }
+body[data-view="all"] .wrap > .tabs { grid-area: tb; }
+body[data-view="all"] .wrap > .console { grid-area: cn; }
+body[data-view="all"] .wrap > .lk { grid-area: lk; }
+body[data-view="all"] .wrap > figure.in-sim { grid-area: s1; margin: 0; }
+body[data-view="all"] .wrap > #layout { grid-area: s2; }
+body[data-view="all"] .wrap > .grav { grid-area: s3; }
+body[data-view="all"] #layout > details, body[data-view="all"] .grav > header, body[data-view="all"] .grav > section, body[data-view="all"] .grav > details,
+body[data-view="all"] .grav > .console > .row { display: none !important; }
+body[data-view="all"] .grav > .console { padding: 0; background: none; border: 0; box-shadow: none; }
+body[data-view="all"] .grav > .console > .cap { margin: 0; font-size: 13px; }
+body[data-view="all"] .grav { display: grid; gap: 8px; }
+body[data-view="all"] .scroller svg, body[data-view="all"] #sv2 { min-width: 0 !important; }
+body[data-view="all"] figure.in-sim::before, body[data-view="all"] #layout::before, body[data-view="all"] .grav::before { display: block; font: 600 13px/1 var(--f-mono); letter-spacing: .08em; color: var(--cyan); margin: 0 0 8px; }
+body[data-view="all"] figure.in-sim::before { content: "① SIMULATOR · 連携シミュレーター"; }
+body[data-view="all"] #layout::before { content: "② VEHICLE LAYOUT · 車両システム配置図"; }
+body[data-view="all"] .grav::before { content: "③ DATA GRAVITY · データグラビティ"; }
+body[data-view="all"] #sub2, body[data-view="all"] figure.in-sim figcaption { display: none !important; }
+@media (max-width: 1100px) { body[data-view="all"] .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hd" "tb" "cn" "lk" "s1" "s2" "s3" "ft"; } }
+
 .sep { width: 1px; height: 24px; background: var(--rule); }
 
 /* SVG text styles */
@@ -178,6 +200,9 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
 <div class="wrap">
   <header>
     <div class="brand"><img src="data:image/png;base64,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" alt="AI CRAFT Kenscafe" width="44" height="44"><div class="eyebrow">AI-Copilot 自動運転支援 · Demo package</div></div>
+    <h1 class="vw in-all">①②③ 同時表示デモ</h1>
+    <p class="lead vw in-all">連携シミュレーター・車両システム配置図・データグラビティを1画面に並べました。どれか1つのシナリオを再生すると、3つの画面が同時に動きます。</p>
+    <div class="row vw in-all"><button type="button" class="go" data-full="voice">▶ 通しデモ（ナレーションあり）</button><button type="button" data-full="mute">▶ 通しデモ（字幕のみ）</button></div>
     <h1 class="vw in-sim">自動運転 × 外部AI-Copilot 連携シミュレーター</h1>
     <h1 class="vw in-layout">車両システム配置図</h1>
     <p class="lead vw in-layout">連携シミュレーターと同じシナリオを再生しながら、車のどの部分がいまどんな状態かを真上から見る画面です。上の操作でシナリオの切り替え・割り込みができます。</p>
@@ -189,9 +214,10 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
     <a href="#sim" data-view="sim">① 連携シミュレーター</a>
     <a href="#layout" data-view="layout">② 車両システム配置図</a>
     <a href="#gravity" data-view="gravity">③ データグラビティ</a>
+    <a href="#all" data-view="all">①②③ 同時表示</a>
   </nav>
 
-  <div class="console vw in-sim in-layout" aria-label="シミュレーション操作">
+  <div class="console vw in-sim in-layout in-all" aria-label="シミュレーション操作">
     <div class="row" id="scnRow"><span class="lbl">Scenario</span></div>
     <div class="row">
       <button id="btnPlay" class="go" type="button">❚❚ 一時停止</button>
@@ -224,7 +250,7 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
     </div>
   </div>
 
-  <section class="vw in-sim in-layout in-gravity lk" id="lk" aria-label="シナリオ連携">
+  <section class="vw in-sim in-layout in-gravity in-all lk" id="lk" aria-label="シナリオ連携">
     <div class="lkHead"><span class="lbl">Linked</span><b id="lkScn"></b><span id="lkZone" class="lkZone"></span>
       <span class="lkJump"><a href="#sim" data-view="sim">①</a><a href="#layout" data-view="layout">②</a><a href="#gravity" data-view="gravity">③</a></span></div>
     <ol class="lkChain">
@@ -235,7 +261,7 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
     </ol>
   </section>
 
-  <figure class="vw in-sim">
+  <figure class="vw in-sim in-all">
     <div class="stage"><div class="sub" id="sub1"></div>
     <div class="scroller">
 <svg id="sv" viewBox="0 0 1600 912" role="img" aria-labelledby="svgt svgd">
@@ -379,7 +405,7 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
     <figcaption>シナリオは台本どおりに自動で再生され、乗員の承認・却下・引き継ぎも台本に沿って自動で行われます（「台本どおりに自動操作」を切ると自分で操作できます）。音声は「ナレーション」を押すとオンになり、読み終わるまで進行が待ちます。画面が狭いときは図を横にスクロールできます。AI画面の「承認／却下」、権限モード、MASTER CAUT／WARN（押すと消灯）、運転交代の表示は押して操作できます。Space キーで再生／一時停止。</figcaption>
   </figure>
 
-  <section id="layout" class="vw in-layout">
+  <section id="layout" class="vw in-layout in-all">
     <details class="fold"><summary><h2>この図について</h2></summary><div class="foldBody">
     <p class="lead">機体システム配置図の車版です。センサー・車載AD・駆動・通信がどこにあり、外部AI-Copilotとどうつながっているかを示します。カードの状態表示はシミュレーションに合わせて変わります。</p>
     </div></details>
@@ -561,7 +587,7 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
     </details>
   </section>
 
-  <div class="vw in-gravity grav">
+  <div class="vw in-gravity in-all grav">
   <header>
     <h1>データグラビティ・シミュレーター</h1>
     <p class="lead">外部AI-Copilot（遠隔の運転支援システム）が扱う、車の外で発生するADAS関連データを、どこで取り込み・前処理するかのシミュレーションです。データの発生場所に近いほど遅延と回線は有利、遠いほど計算資源は豊富。その釣り合いを、配置方針とシナリオを切り替えて確かめられます。数値はすべて説明用の仮定です。</p>
@@ -624,7 +650,7 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
 
 <script>
 (function(){
-  const VIEWS = ['about','sim','layout','gravity'];
+  const VIEWS = ['about','sim','layout','gravity','all'];
   function setView(v, fromSim){
     if (!VIEWS.includes(v)) v = 'about';
     const prev = document.body.dataset.view;
@@ -638,12 +664,12 @@ input[type=range] { accent-color: var(--cyan); width: 150px; }
     if (prev !== v) window.scrollTo({top: 0});
   }
   window.__setView = setView;
-  window.__goGravityTour = (voice) => { setView('gravity', true); window.__dgStartTour && window.__dgStartTour(voice); };
+  window.__goGravityTour = (voice) => { if (document.body.dataset.view !== 'all') setView('gravity', true); window.__dgStartTour && window.__dgStartTour(voice); };
   document.body.dataset.view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'about';
   window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-view]'); if (a){ e.preventDefault(); setView(a.dataset.view); return; }
-    const f = e.target.closest('[data-full]'); if (f){ setView('sim', true); if (f.dataset.full === 'voice') window.__simCtl.enableVoice(); window.__simCtl.startFull(); }
+    const f = e.target.closest('[data-full]'); if (f){ setView(document.body.dataset.view === 'all' ? 'all' : 'sim', true); if (f.dataset.full === 'voice') window.__simCtl.enableVoice(); window.__simCtl.startFull(); }
   });
   window.__initView = () => setView(document.body.dataset.view, true);
 })();
@@ -1094,7 +1120,7 @@ function reset(sc){
   sc.init();
   if (nextTimer){ clearTimeout(nextTimer); nextTimer = null; }
   stopVoice(); showCap('');
-  if (fullRun && window.__setView) window.__setView(FULL_VIEW[sc.id] || 'sim', true);
+  if (fullRun && window.__setView && document.body.dataset.view !== 'all') window.__setView(FULL_VIEW[sc.id] || 'sim', true);
   window.__onScenario && window.__onScenario(sc.id);
   const bk = bookFor(sc);
   S.nq = bk.narration.map(n => ({...n, done:false}));
@@ -2020,7 +2046,7 @@ window.__onPresetPick = (k) => { if (SRC[k] && sim) sim.load(k); lastKey = ''; u
 // tour moves presets → keep ①② in step when sitting on ③
 window.__onDgRender = (cfg) => {
   if (!sim || !sim.SC) return;
-  if (SRC[cfg.preset] && sim.SC.id !== cfg.preset && document.body.dataset.view === 'gravity') sim.load(cfg.preset);
+  if (SRC[cfg.preset] && sim.SC.id !== cfg.preset && ['gravity','all'].includes(document.body.dataset.view)) sim.load(cfg.preset);
 };
 
 // relation table on the intro page
