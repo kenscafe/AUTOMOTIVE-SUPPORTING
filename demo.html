@@ -172,10 +172,14 @@ body[data-view="all"] .grav > .console { padding: 0; background: none; border: 0
 body[data-view="all"] .grav > .console > .cap { margin: 0; font-size: 13px; }
 body[data-view="all"] .grav { display: grid; gap: 8px; }
 body[data-view="all"] .scroller svg, body[data-view="all"] #sv2 { min-width: 0 !important; }
-body[data-view="all"] figure.in-sim::before, body[data-view="all"] #layout::before, body[data-view="all"] .grav::before { display: block; font: 600 13px/1 var(--f-mono); letter-spacing: .08em; color: var(--cyan); margin: 0 0 8px; }
-body[data-view="all"] figure.in-sim::before { content: "① SIMULATOR · 連携シミュレーター"; }
-body[data-view="all"] #layout::before { content: "② VEHICLE LAYOUT · 車両システム配置図"; }
-body[data-view="all"] .grav::before { content: "③ DATA GRAVITY · データグラビティ"; }
+.pnlHead { display: grid; gap: 4px; margin: 0 0 8px; padding: 8px 12px; border: 1px solid var(--shell-hi); border-radius: 10px; background: var(--shell); transition: border-color .3s, box-shadow .3s; }
+.pnlHead b { font: 600 13px/1.2 var(--f-mono); letter-spacing: .08em; color: var(--cyan); }
+.pnlHead span { font: 400 13px/1.5 var(--f-mono); color: var(--fg); overflow-wrap: anywhere; }
+.pnlHead span i { font-style: normal; color: var(--dim); }
+.pnlHead span .ok { color: var(--green); } .pnlHead span .am { color: var(--amber); } .pnlHead span .ng { color: var(--red); } .pnlHead span .cy { color: var(--cyan); }
+.pnlHead.flash { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(69,205,234,.35), 0 0 24px rgba(69,205,234,.35); }
+.pnlHead.flash.warn { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(243,178,62,.35), 0 0 24px rgba(243,178,62,.3); }
+@media (prefers-reduced-motion: reduce) { .pnlHead { transition: none; } }
 body[data-view="all"] #sub2, body[data-view="all"] figure.in-sim figcaption { display: none !important; }
 @media (max-width: 1100px) { body[data-view="all"] .wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hd" "tb" "cn" "lk" "s1" "s2" "s3" "ft"; } }
 
@@ -661,6 +665,7 @@ body[data-view="all"] #sub2, body[data-view="all"] figure.in-sim figcaption { di
       if ((v === 'gravity' || v === 'about') && window.__simCtl) window.__simCtl.pause();
     }
     if (prev === 'gravity' && v !== 'gravity' && window.__dgStop) window.__dgStop();
+    if (v === 'all' && !fromSim && prev !== 'all' && window.__simCtl) window.__simCtl.play();
     if (prev !== v) window.scrollTo({top: 0});
   }
   window.__setView = setView;
@@ -1690,7 +1695,7 @@ window.__simCtl = {
   enableVoice(){ if (!voiceOn) $('btnVoice').click(); }
 };
 reset(SCN[0]);
-if (!['sim','layout'].includes(document.body.dataset.view)){ running = false; updatePlay(); }
+if (!['sim','layout','all'].includes(document.body.dataset.view)){ running = false; updatePlay(); }
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 })();
 </script>
@@ -1985,6 +1990,35 @@ function procText(R, ids){
     return `${i} ${SITE[st.site]} <span class="${st.ok?'ok':'ng'}">${lat}${st.ok?'':' 超過'}</span>`; }).join('<br>');
 }
 
+const PH = {};
+function mkHead(host, label){ if (!host) return null; const d = document.createElement('div'); d.className = 'vw in-all pnlHead'; d.innerHTML = '<b>'+label+'</b><span></span>'; host.prepend(d); return d; }
+function ensureHeads(){
+  if (PH.s1) return;
+  PH.s1 = mkHead(document.querySelector('figure.in-sim'), '① SIMULATOR · 連携シミュレーター');
+  PH.s2 = mkHead(document.getElementById('layout'), '② VEHICLE LAYOUT · 車両システム配置図');
+  PH.s3 = mkHead(document.querySelector('.grav'), '③ DATA GRAVITY · データグラビティ');
+}
+let lastEvt = '', flashT = null;
+const mmss = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function livePanels(SC, S, R, ids, prop, linkUp, maxLat){
+  ensureHeads(); if (!PH.s1) return;
+  const pst = prop ? `<span class="cy">${prop.short}</span> ${STATUS[prop.status]||prop.status}` : '<i>提案なし</i>';
+  const sens = ['cam','lidar','radar'].map(k => { const v = S.sens[k]; return `<span class="${v>=.8?'ok':'am'}">${({cam:'カメラ',lidar:'LiDAR',radar:'レーダー'})[k]}${v>=.8?'':v>=.3?' 劣化':' 除外'}</span>`; }).join(' ');
+  PH.s1.querySelector('span').innerHTML = `${SC.name} <i>·</i> ${mmss(S.t)} <i>·</i> ${S.mode} ${Math.round(Math.abs(S.v))} km/h <i>·</i> ${pst}`;
+  PH.s2.querySelector('span').innerHTML = `5G ${linkUp ? `<span class="ok">${Math.round(S.link.lat)} ms</span>` : '<span class="am">途絶 → 車載ADのみ</span>'} <i>·</i> ${sens} <i>·</i> ` + (prop && prop.status === 'pending' ? '<span class="cy">外部AIの提案を車載ADが検証中</span>' : prop && (prop.status === 'approved' || prop.status === 'auto') ? '<span class="ok">提案を安全確認して実行</span>' : '<i>車載ADが自律走行</i>');
+  const proc = ids.map(i => { const st = R.st.find(x=>x.id===i); return st ? `${i}→${SITE[st.site]} <span class="${st.ok?'ok':'ng'}">${st.lat>=999?'あふれ':Math.round(st.lat)+'ms'}</span>` : ''; }).join(' ');
+  PH.s3.querySelector('span').innerHTML = (linkUp ? '' : '<span class="am">5G途絶中：処理結果は車に届かない</span> <i>·</i> ') + `根拠データ ${proc}` + (prop ? ` <i>·</i> <span class="cy">${prop.short}</span>の材料` : ' <i>· 状況を監視中</i>');
+  const evt = SC.id + '|' + (prop ? prop.id + prop.status : '-') + '|' + linkUp;
+  if (evt !== lastEvt){
+    const first = lastEvt === ''; lastEvt = evt;
+    if (!first && document.body.dataset.view === 'all'){
+      const warn = !linkUp || (prop && ['rejected','expired','stale'].includes(prop.status));
+      [PH.s1, PH.s2, PH.s3].forEach(h => { h.classList.add('flash'); h.classList.toggle('warn', !!warn); });
+      clearTimeout(flashT); flashT = setTimeout(() => [PH.s1, PH.s2, PH.s3].forEach(h => h.classList.remove('flash','warn')), 1600);
+    }
+  }
+}
+
 function update(){
   if (!sim || !dgc()) return;
   const SC = sim.SC, S = sim.S; if (!SC || !S) return;
@@ -2032,6 +2066,7 @@ function update(){
   $('lkProp').innerHTML = p3; $('lkVeh').innerHTML = p4;
   $('lkN1').className = linkUp ? 'on' : ''; $('lkN2').className = R.st.filter(x=>ids.includes(x.id)).every(x=>x.ok) ? (linkUp?'on':'') : 'warn';
   $('lkN3').className = c3; $('lkN4').className = c4;
+  livePanels(SC, S, R, ids, prop, linkUp, maxLat);
 }
 
 // scenario changes in ①② → ③ preset follows
