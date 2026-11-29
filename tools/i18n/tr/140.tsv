@@ -1,0 +1,160 @@
+140	loop stays inside the car (outside ③’s scope)
+141	Scenario
+142	Location
+143	③ External data used
+144	③ Where it is pre-processed (data gravity)
+145	① Copilot proposal
+146	② What happens in the car
+147	Open
+148	How to run the demo
+149	Start with “with narration”, or press “Narration” in ①, to turn audio on. The scenario waits until each line finishes, so each scenario fits within 3 minutes.
+150	In ① and ②, the occupant’s approvals, rejections and take-overs also happen automatically per the script. Turn off “Auto-operate per script” to press the approve buttons and so on yourself.
+151	The script (narration and occupant actions) can be replaced with JSON. Export it with “Copy script as JSON”, edit it, then load it with “Load scenario…” or drag and drop.
+152	①②③ are linked by the same scenario. Choosing a scenario in ① switches ③ to the same situation, and choosing one in ③ loads it in ① and ②. The ①②③ buttons on the “Linked” bar move between views while staying on the same scene.
+153	Space key plays / pauses. “Inject” lets you cause a link loss, a dirty camera or debris at any time.
+154	All vehicles, roads and numbers are fictional samples for explanation.
+155	Data Gravity / Power Optimization Simulator
+156	A simulation of where ADAS-related data generated outside the car, handled by the external AI-Copilot (a remote driving-support system), should be ingested and pre-processed. The closer to where data is generated, the better for latency and links; the farther away, the more compute is available. Switch placement policies and scenarios to explore that balance. The GreenSIG panel below calculates, hour by hour, the power that placement draws and the share of renewable energy, and compares renewable power optimization on and off. All numbers are illustrative assumptions.
+157	Placement policy
+158	Conditions
+159	Traffic
+160	Edge compute
+161	♻ Renewable power optimization
+162	Tour
+163	▶ Play the auto tour
+164	Where data is generated and processed
+165	Top row: the three areas (city, expressway, mountains) and the data generated there. Middle row: each area’s edge (MEC). Bottom row: the regional DC and the distant central cloud. Lines show the flow to where the data is pre-processed; width is volume and color shows whether the latency budget is met. Metrics on the right.
+166	Data flows
+167	Source
+168	Data
+169	Volume Gbps
+170	Pre-proc cores
+171	Processed at
+172	Latency actual / budget
+173	Result
+174	How this simulation works
+175	Data in scope
+176	: data that leaves the car, such as intersection and roadside sensors, ADAS event clips uploaded by vehicles, probe traffic and weather.
+177	The autonomous driving control loop that stays inside the car (sensors → on-board AD → actuators) is out of scope
+178	and is shown on the map as the dotted “in-car loop”.
+179	Pre-processing
+180	: ingest, decode, anonymize and extract features. It uses compute (cores) in proportion to volume, and afterwards the data shrinks to features a few dozen times smaller.
+181	: each area’s edge (MEC, close but small), the regional DC (medium) and the central cloud (large but far). The farther raw data is sent, the heavier the load on links and latency.
+182	Latency
+183	: round-trip distance + queuing when compute is busy + delay when links overflow. Each data stream has a latency budget, shown in red when it is not met.
+184	: central cloud (process everything far away), edge first (pack the edge in arrival order), and data gravity (keep latency-critical work next to the data, and send large data that can wait to the regional DC as far as links allow).
+185	: following scenarios A–E of the Copilot simulator, the data volume and link capacity change.
+186	Own lane
+187	Cross over
+188	Turnout
+189	Road center
+190	Shoulder
+191	Left
+192	Right
+193	Considering
+194	AUTO executed
+195	Safety check → execute
+196	Rejected
+197	Expired
+198	Void (link down)
+199	Link down
+200	On-board AD continues on its own
+201	Restore the link
+202	Reconnect · sync
+203	Syncing driving logs from the outage (${gap} s)
+204	On-board AD decisions cross-checked · nothing missed · advice resumed
+205	Outside ODD · take-over request
+206	Take-over request
+207	Take-over complete
+208	Occupant driving · AI display only
+209	About 4 min until the rain clouds pass · a longer gap is recommended
+210	MRM shoulder stop
+211	Hazard lights on
+212	Starting minimal risk maneuver (MRM)
+213	No response from occupant · slowing to a stop on the left shoulder · preparing emergency call
+214	Monitoring MRM
+215	const gapK = {SHORT:1.2, MID:1.8, LONG:2.6}[S.gap];
+216	Start crossing over
+217	Back to own lane
+218	Lane change → ${laneName(S.lcReq.target)}
+219	Waiting at the turnout
+220	On-board AD last-moment avoidance
+221	A Lane change for road works
+222	Expressway · 3 lanes
+223	Works
+224	V2X road works info
+225	1.2 km ahead: center lane closed for works
+226	V2X broadcast from the road operator · closure 400 m · affects our lane
+227	Lane change
+228	Lane change: center → left lane
+229	Avoids the merge jam before the closure · arrival −1 min · no hard braking
+230	V2X works info / flow prediction of following traffic / HD map
+231	Return
+232	Back to the center lane, set 100 km/h
+233	Closure passed · avoid vehicles merging into the left lane
+234	On-board LiDAR / V2X end of closure
+235	B Sensor degradation in heavy rain
+236	Take-over / shoulder stop
+237	Heavy rain within 10 min (about 40 mm/h)
+238	Weather radar · from 6 km ahead on our route
+239	Slow down
+240	Set speed 90 → 70 km/h · longer gap
+241	+35% margin on braking distance · arrival +2 min
+242	Weather radar / road friction estimate / past accident statistics
+243	LONG
+244	Camera visibility low
+245	Degradation detected
+246	Front camera visibility −45%
+247	Raindrops on the lens · LiDAR / radar normal · no action recommended yet
+248	CAM excluded → 2/3
+249	Front camera excluded from the vote
+250	Continuing on LiDAR + radar · speed limit 70 km/h
+251	LiDAR degraded
+252	LiDAR degraded too · outside ODD
+253	Only one radar channel left · conditions for automated driving not met
+254	Pull into SA
+255	Pull into the nearest service area (3.2 km)
+256	Wait for the rain clouds to pass · stop about 10 min
+257	Rain cloud forecast / SA parking availability
+258	Sensors recovered
+259	Resume AD
+260	You can return to automated driving (L4)
+261	Back inside the ODD · all three sensor channels normal
+262	Sensor self-diagnosis / weather radar
+263	Hand over to AD
+264	Restart
+265	Resume driving in automated mode
+266	Merge from the shoulder into the left lane · 60 km/h
+267	Sensor self-diagnosis / traffic behind
+268	Trip log sent to the operations center
+269	Sensor degradation 45 s · no safety stop
+270	C Link loss
+271	Safe without the external AI
+272	Jam
+273	Traffic jam 1.0 km ahead (avg 32 km/h)
+274	Probe traffic info · V2X · 2.4 km long
+275	Set speed 100 → 80 km/h
+276	Gentler approach to the tail of the jam · lower rear-end risk
+277	Probe traffic info / V2X
+278	Link latency 190 ms
+279	Change to the right lane, the faster side
+280	Transit time −40 s · one merge
+281	Probe traffic info / on-board radar
+282	D Passing a stopped truck
+283	City street · remote assistance
+284	Stopped vehicle
+285	Intersection
+286	Cannot judge on its own
+287	Remote assistance accepted
+288	Reason for stop: unloading (est. 5 min)
+289	Intersection camera (V2I) · hazard lights on · driver absent
+290	Cross over
+291	Pass by crossing into the oncoming lane
+292	Cross over 18 m · 10 km/h · start after oncoming car passes
+293	On-board LiDAR point cloud / intersection camera (V2I) / stop-reason estimate
+294	Keep waiting
+295	Wait for the truck to move off · alternative route +2 min
+296	Truck moves off
+297	Stopped vehicle moving off
+298	Returning to normal driving
+299	Confirm completion

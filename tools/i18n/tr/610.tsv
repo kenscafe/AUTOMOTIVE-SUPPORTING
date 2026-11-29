@@ -1,0 +1,179 @@
+610	After the occupant approves, crosses into the oncoming lane at low speed
+611	Reverses to the turnout using the rear camera and ultrasonic sensors
+612	Lane change → Return
+613	Slow down → Pull into SA → Resume AD
+614	Slow down (not delivered after the outage) → Lane change
+615	Cross over (approval needed)
+616	Wait in turnout → Reverse (approval needed)
+617	Void: link down
+618	overflow
+619	① SIMULATOR · Copilot Simulator
+620	② VEHICLE LAYOUT · Vehicle System Layout
+621	③ DATA GRAVITY / POWER · Data Gravity / Power Optimization
+622	No proposal
+623	Camera
+624	Radar
+625	excluded
+626	Lost → on-board AD only
+627	On-board AD verifying the external AI’s proposal
+628	Proposal safety-checked and executed
+629	On-board AD driving autonomously
+630	5G lost: results do not reach the car
+631	Evidence ${proc}
+632	input
+633	· monitoring
+634	+
+635	Pre-processing · ${sites}
+636	Link down · in-car only
+637	③ ${ZONE_NAME[ZONE_OF[id]]} · Placement: ${({cloud:
+638	· ${window.__greenShort}
+639	Fixed by adding edge compute in ③
+640	Link down · proposals cannot arrive
+641	Continuing safely on the on-board AD alone
+642	Standby · monitoring
+643	${S.mode} · ${Math.round(Math.abs(S.v))} km/h
+644	· ${STATUS[prop.status]||prop.status}
+645	Pre-processing overflows; evidence arrives late
+646	Data → proposal about ${tot} ms
+647	(pre-processing ${Math.round(maxLat)} + 5G ${Math.round(S.link.lat)})
+648	On-board AD verified, awaiting approval
+649	Not executed · on-board AD continues
+650	Link ×0.2
+651	Edge City
+652	Edge Expressway
+653	Edge Mountain
+654	GreenSIG power and renewable energy
+655	GreenSIG · Edge power and renewables
+656	Matches the power that ③’s placement draws against each site’s renewable energy (illustrative assumptions)
+657	Optimization off
+658	Time
+659	♻ Renewable optimization
+660	Power draw (now)
+661	Renewable share
+662	CO2 (per hour)
+663	Daily CO2
+664	Power covered by renewables
+665	Grid power (with CO2)
+666	Learning workloads moved to midday
+667	Power draw without optimization
+668	Power draw with optimization
+669	Shaded area: covered by renewables
+670	Daily power draw and renewables
+671	Solar peak 10:00–15:00
+672	${t}:00
+673	Optimization on
+674	when off
+675	vs off
+676	off ${Math.round(D.off.co2)} kg
+677	optimization −${Math.round(cut * 100)}%
+678	city edge
+679	expressway edge
+680	mountain edge
+681	Right now placement is decided only by latency and data weight.
+682	— turn it on to move only the work that can wait, from a power perspective, leaving latency-critical work as it is.
+683	·
+684	Time shift
+685	: running now, in the sunny hours, the ADAS-clip learning work saved up overnight and in the morning (${b ||
+686	})
+687	: holding the ADAS-clip learning work of ${e.deferred.join(
+688	)} until the solar peak (10:00–15:00)
+689	Edge sleep
+690	: idle edge cores sleep to cut standby power
+691	Site moves
+692	: data that can wait ${e.moves.map(m =
+693	, 
+694	)} (within link and latency budgets)
+695	Power ${fmt(e.kw)} kW · renewable ${Math.round(e.share * 100)}%${ST.opt ?
+696	 (optimized)
+697	${fmt(e.kw)} kW · renewable ${Math.round(e.share * 100)}% · CO2 ${fmt(e.co2, 2)} kg/h · optimization ${ST.opt ?
+698	on
+699	off
+700	Integrated scenario: A day of a delivery vehicle — from a city logistics center to a mountain village
+701	Departure
+702	Logistics center
+703	7 a.m. A level 4 autonomous delivery vehicle leaves a city logistics center for a village in the mountains.
+704	① is the cockpit the occupant sees inside the car, ② is the system inside the car, and ③ is the behind-the-scenes external AI that processes data outside the car. Across three views, we follow one journey from start to finish.
+705	In the GreenSIG panel under ③, we also follow, hour by hour, the power the edge draws to run the external AI and the share covered by renewable energy.
+706	We have joined the expressway. In ③, roadside sensors and V2X road works information are pre-processed at the expressway edge.
+707	From this input the external AI proposes a lane change; the occupant approves it in ①, and the on-board AD in ② checks it is safe before executing it.
+708	From data generation to proposal takes about 0.1 seconds. The three views are connected by one decision.
+709	The weather turns suddenly. In ③, weather radar and vehicle video data surge, and the load on the edge and the regional DC rises.
+710	Watch the slow-down and pull-over proposals in ①, and the camera and lidar degradation in ②.
+711	Even with degraded sensors, the take-over and the pull-over kept everyone safe.
+712	Mountain tunnel
+713	Approaching the mountains, 5G drops out in a tunnel. In ③ the expressway link narrows, and the external AI’s results cannot reach the car.
+714	Even so, the on-board AD in ② keeps driving safely on its own. The external AI is an adviser; without it the car does not stop.
+715	When the link returned, the external AI resumed its proposals based on the latest situation.
+716	D Town
+717	Town on the way
+718	In a town on the way, a truck unloading blocks our lane. In ③, intersection camera video is processed at the city edge and the regional DC to find a gap in oncoming traffic.
+719	The proposal crosses the center line, so even in automated mode the occupant’s approval in ① is always required.
+720	The occupant decided, the on-board AD verified, and the external AI gathered the input.
+721	E Mountain road
+722	Mountain road
+723	Last comes a mountain road too narrow to pass. Look at ③. The mountain area has a small edge and a small link, so curve sensor processing overflows and misses its latency budget.
+724	So the operator doubled the mountain edge’s compute. The evidence now arrives in time, and the external AI can propose waiting and reversing.
+725	We passed the oncoming truck and arrived at the village.
+726	G Renewables
+727	③ GreenSIG
+728	Summary
+729	③ Review
+730	${s.time} · ${s.place}
+731	12:30. Now, from a GreenSIG perspective, let’s look at the power that runs the external AI in ③. Total power draw is ${a.now.kw.toFixed(1)} kilowatts, and renewable energy covers ${pct(a.now.share)} percent of it.
+732	Each edge site is small, but there are many of them, and the standby power of idle cores adds up. And at night and in the morning there is no solar power, so they rely on the grid and CO2 rises.
+733	So we turn on renewable optimization. Latency-critical work stays next to the data; only the work that can wait is moved, from a power perspective.
+734	the city edge
+735	the expressway edge with roadside solar panels
+736	the mountain edge
+737	the cloud with a renewable contract
+738	 and 
+739	Learning workloads that use vehicle ADAS clips are saved up overnight and in the morning, and run together in the sunny midday. Right now they run on ${where ||
+740	sites with surplus renewables
+741	}, and the renewable share is ${pct(b.now.share)} percent.
+742	Idle edge cores sleep, and data that can wait moves to sites with surplus renewables. Over a day, energy use falls from ${Math.round(off.kwh)} to ${Math.round(on.kwh)} kilowatt-hours, and CO2 from ${Math.round(off.co2)} to ${Math.round(on.co2)} kilograms, about ${cut} percent less. The number of data streams meeting their latency budgets does not change.
+743	🔊 Narration playing
+744	🔊 Turn narration on
+745	${s.chip}: playing (watch the captions in ① and the headers of the three views)
+746	That is the end of the integrated scenario. Feel free to operate each view.
+747	In ③, we compare placement policies for the mountain road scene. Gathering everything in the central cloud, ${c} of 10 data streams meet their latency budgets.
+748	Edge first gives ${e}. But the small mountain edge overflows quickly.
+749	Data gravity, which places work by data weight and latency strictness, gives ${g}. Adding edge capacity meets all ${g2}.
+750	Even with data gravity, which places work by data weight and latency strictness, a small mountain edge gives only ${g}. Adding compute near the data meets all ${g2}.
+751	Layering GreenSIG renewable optimization on top cuts daily CO2 by about ${Math.round((1 - gs.on.co2 / gs.off.co2) * 100)} percent, with the same latency budgets.
+752	Pre-process data close to where it is generated, and send only the decision inputs to the external AI. The car checks safety itself to the end, and the occupant decides. That is how the autonomous car and the external AI-Copilot share the roles. And where processing runs can be decided not only by latency, but also by power and renewable energy.
+753	▶ Play the integrated scenario (with narration)
+754	Stopped. Press “Play the integrated scenario” to start again.
+755	Integrated scenario
+756	Press “Play the integrated scenario” to play, from start to finish, one journey that combines the stories of the three views (about 14 minutes).
+757	▶ Play the integrated scenario (captions only)
+758	■ Stop
+759	AI-Copilot Demo Start
+760	Autonomous car × external AI-Copilot demo
+761	First, watch the guide video (about 6 minutes, narrated) to learn how to use it. When you are ready, “Start demo” launches the demo screen. All vehicles, roads and numbers are fictional samples for explanation.
+762	Guide video
+763	Guide video · 6:22
+764	Captions · synthesized narration
+765	Launch the demo
+766	▶ Start demo
+767	Play the integrated scenario in ①②③ multiview
+768	Start the full demo now (captions only, about 12–15 min)
+769	“⌂ Start” at the top left of the demo returns to this page.
+770	Video chapters
+771	Go straight to a view
+772	① SIMULATOR
+773	Plays scenarios A–E automatically. Proposals and approvals on the six-screen dashboard.
+774	The current state of sensors, on-board AD and communications, seen from above.
+775	③ DATA GRAVITY / POWER
+776	Where to process external data: edge, regional DC or cloud. And how much of that power renewables can cover.
+777	①②③ ALL-IN-ONE
+778	Three-view multiview · integrated scenario
+779	Plays “A day of a delivery vehicle”, which combines the stories of the three views, all at once on one page.
+780	Title
+781	Tabs · full demo · diagram · table
+782	Playback · script · inject · Linked bar · approval
+783	What a cut link looks like
+784	Boosting the mountain edge
+785	Full demo
+786	One button to the end
+787	Offline version and notes
+788	Open the ①②③ multiview demo

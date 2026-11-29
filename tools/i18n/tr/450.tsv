@@ -1,0 +1,160 @@
+450	AI executes routine operations
+451	System health
+452	Data link (5G)
+453	AI response latency
+454	Please take over driving
+455	Without a response, the car stops on the shoulder
+456	Tap to take over
+457	Latency ${Math.round(S.link.lat)} ms
+458	Standby (manual driving)
+459	Take-over requested
+460	AI proposal awaiting approval
+461	No monitoring needed (L4)
+462	Regen ${Math.abs(S.kw).toFixed(0)} kW
+463	Reversing
+464	Steering ${(S.steer
+465	BATTERY · under floor
+466	External · cloud
+467	Scene: ${SC.name} · JST ${clock(S.t)} · ${Math.round(Math.abs(S.v))} km/h · ${laneName(S.lane)}
+468	Linked over 5G and V2X
+469	from the roof antenna. If the link drops,
+470	the car keeps driving on the on-board AD.
+471	Three units decide and vote.
+472	Even external AI instructions move
+473	the car only after a safety check here.
+474	Measures range all around from the roof center.
+475	Strong in the dark, but in heavy rain
+476	its range drops.
+477	Front camera
+478	Top of the windshield. Reads lanes, signals
+479	and signs. Weak in rain or dirt; when
+480	degraded it is dropped from the vote.
+481	Radar ×5
+482	Front, rear and corners. Robust in rain and fog,
+483	measures speed directly. The last channel
+484	to remain.
+485	Front / rear motors
+486	One front, one rear. When slowing,
+487	regenerative braking recharges the battery.
+488	Battery
+489	Traction battery across the floor.
+490	Range is computed from the charge
+491	and used for the AI’s route proposals.
+492	In-vehicle network
+493	Front, middle and rear zone switches
+494	linked by automotive Ethernet.
+495	A/B redundant.
+496	Occupant and displays
+497	Six dashboard screens and
+498	approve buttons. The occupant
+499	always has the final say.
+500	Brakes · steering
+501	Electric brakes and dual-channel
+502	electric steering. Both are
+503	redundant with two channels.
+504	↺ Play again
+505	▶ Play
+506	🔊 Narration on
+507	Could not load: the JSON is malformed (
+508	)
+509	Could not load:
+510	Copied
+511	Could not copy. The browser settings may not allow clipboard access.
+512	Could not copy.
+513	Dirty camera
+514	Continue on 2/3
+515	Front camera is dirty
+516	Excluded from the vote · continuing on LiDAR + radar · limit 70 km/h
+517	Camera recovered
+518	Debris detected
+519	Shared with following vehicles
+520	Debris 170 m ahead
+521	Detected by on-board AD · shared over V2X with following vehicles and the road operator
+522	Switch to ${S.mode}
+523	City
+524	Streets (scenario D)
+525	MEC City
+526	Expressway
+527	Main line · JCT (A, B, C)
+528	MEC Expressway
+529	Mountains
+530	Narrow road (scenario E)
+531	MEC Mountain
+532	Regional DC
+533	Intersection camera (V2I)
+534	Vehicle ADAS clips
+535	Probe · CAN summary
+536	Roadside sensor · works V2X
+537	Probe traffic
+538	Weather radar
+539	Curve roadside sensor
+540	Road monitoring camera
+541	Normal
+542	A Road works
+543	B Heavy rain
+544	C Link failure
+545	D Urban remote assist
+546	Central cloud
+547	Edge first
+548	Data gravity
+549	Edge
+550	Backbone · about 500 km
+551	Regional DC · ${SITES.reg.cores} cores
+552	Compute
+553	RTT 12–35 ms · Copilot inference runs here too
+554	Central cloud · ${SITES.cloud.cores} cores
+555	RTT 45–70 ms
+556	▼ Site of scenario ${window.__hotScn||
+557	}
+558	In-car loop
+559	Out of scope
+560	Link ${R.bhUse[z.id].toFixed(1)} / ${R.bhCap[z.id].toFixed(1)} Gbps
+561	+z.id].toFixed(0)} cores
+562	RTT ${z.rtt.edge} ms · next to the base station
+563	Proposal basis
+564	${s.vol.toFixed(1)} Gbps · ${s.cores.toFixed(0)} cores → ${SITE_NAME[s.site]}
+565	Latency ${s.lat
+566	— (overflow)
+567	} / budget ${s.L} ms
+568	Cloud
+569	${PRESETS[cfg.preset].name} · ${POLICIES[cfg.policy]}
+570	Data meeting latency budget
+571	vol ${R.okPct.toFixed(0)} %
+572	Compute distribution (share of cores used)
+573	Raw data sent far (WAN)
+574	Features ${R.wanDer.toFixed(2)} Gbps
+575	Cost index
+576	Power ${Math.floor(gs.hour)}:${String(Math.round(gs.hour%1*60)).padStart(2,
+577	% renewable
+578	Compute utilization
+579	Edge ${z.name}
+580	Links from each area to the regional DC
+581	${z.name} (${R.bhCap[z.id].toFixed(1)} Gbps)
+582	Roadside · intersection sensors
+583	Uploads from vehicles
+584	Meets latency budget
+585	Misses it
+586	Bypasses the edge, processed far away
+587	Line width = data volume · circle size = generation
+588	Over
+589	What reaches the external driving-support system is data generated outside the car: intersection and roadside sensors, ADAS clips uploaded by vehicles, probes and weather. The automated driving control loop that stays inside the car is out of scope.
+590	If everything is processed in the central cloud, there is plenty of compute, but distance and links become the bottleneck. Intersection cameras and mountain curve sensors miss their latency budgets, and the mountain link overflows.
+591	Processing at the edge next to the data uses almost no link capacity. But packing the edge in arrival order saturates compute, and the most latency-critical work has to wait.
+592	A data gravity placement keeps latency-critical work next to the data, and sends large data that can wait to the regional DC as far as the links allow. All ten streams meet their budgets.
+593	In heavy rain, logs from degraded sensors are uploaded in large volumes. Expressway link utilization rises, but sharing pre-processing with the regional DC keeps the budgets.
+594	When the expressway link narrows: with the central cloud, which sends raw data far away, more than half of the data misses its latency budget.
+595	With data gravity placement, the edge reduces data to features before sending, so a narrower link has little impact.
+596	Urban remote assistance increases intersection camera data, and the city edge alone is no longer enough. Moving work to the nearby regional DC keeps the latency budgets.
+597	In the mountain road scenario, data from the curve sensors grows. The mountain area has a small edge and a small link, so some work cannot meet its budget wherever it is placed.
+598	Doubling the edge compute meets every budget. Deciding where, and how much, compute to place to match where data is generated is the heart of the design.
+599	Now for the power perspective. The GreenSIG panel below shows the power this placement draws and the share renewable energy can cover. There are many edge sites, and the standby power of idle cores adds up. At night and in the morning there is no solar power, so they rely on the grid.
+600	Turning on renewable power optimization. Latency-critical work stays next to the data, while learning workloads move to the sunny midday, idle edge cores sleep, and data that can wait moves to sites with surplus renewables. Latency budgets are unchanged, and daily CO2 drops by about a fifth.
+601	That is the end of the tour. Switch placement policies, scenarios and conditions freely to try things out.
+602	■ Stop the tour
+603	“Play the auto tour” explains while switching placement policies and scenarios in turn. Turn narration on to have it read aloud.
+604	City · MEC City
+605	Expressway · MEC Expressway
+606	Mountains · MEC Mountain
+607	On-board AD verifies and executes the lane change
+608	Camera · LiDAR degrade → take-over or shoulder stop
+609	5G lost → keeps driving on the on-board AD alone
