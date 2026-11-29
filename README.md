@@ -1,24 +1,33 @@
 # AUTOMOTIVE-SUPPORTING
 AECC STUDIES
 
-## AI-Copilot 自動運転支援デモ
+## AI-Copilot 自動運転支援デモ ／ AI-Copilot Autonomous Driving Support Demo
 
-自動運転車（レベル4）と、外部から運転を支援する AI-Copilot の連携を見せるモックアップです。ブラウザで `index.html` を開き、取説ビデオを見てから「デモスタート」でデモを起動します。インストールは要りません。
+自動運転車（レベル4）と、外部から運転を支援する AI-Copilot の連携を見せるモックアップです。ブラウザで `index.html` を開き、取説ビデオを見てから「デモスタート」でデモを起動します。インストールは要りません。**日本語と English を切り替えられます**（各画面右上の「🌐 English ／ 🌐 日本語」。いまの画面のまま言語だけが変わります）。
 
-| ファイル | 内容 |
-|---|---|
-| `index.html` | 入口ページ。取説ビデオ（章目次つき）と「デモスタート」ボタン |
-| `demo.html` | 統合デモパッケージ。「はじめに」と①②③をタブで切り替え、シナリオA〜Eで3画面が連動します。左上「⌂ 入口」で入口に戻れます |
-| `multiview.html` | ①②③を1ページに並べた同時表示デモ。開くと総合シナリオ「配送車の一日」（出発 → A〜E → G 再エネ最適化 → ③でのまとめ、約14分）を自動再生します（`demo.html?story#all`） |
-| `guide.mp4` / `poster.jpg` | 取説ビデオ（6:22、字幕・合成音声ナレーションつき）と表紙画像 |
-| `simulator.html` | ① 連携シミュレーター（コックピット・ダッシュボード v0.2 準拠）の単体版 |
-| `layout.html` | ② 車両システム配置図の単体版 |
-| `datagravity.html` | ③ データグラビティ・シミュレーター（外部データの取り込み・前処理の配置）の単体版 |
+A mock-up of a level 4 autonomous car working with an external AI-Copilot that supports driving remotely. Open `index.en.html` in a browser, watch the guide video, then press "Start demo". Nothing to install. Use "🌐 日本語 / 🌐 English" at the top right to switch languages on any view.
+
+| 日本語 | English | 内容 / Contents |
+|---|---|---|
+| `index.html` | `index.en.html` | 入口ページ：取説ビデオ（章目次つき）と「デモスタート」 / Start page: guide video with chapters and "Start demo" |
+| `demo.html` | `demo.en.html` | 統合デモ：はじめに・①②③・①②③同時表示 / Integrated demo: intro, ①②③ and multiview |
+| `multiview.html` | `multiview.en.html` | 同時表示で総合シナリオ「配送車の一日」を自動再生（約14分） / Multiview autoplaying the integrated scenario (about 14 min) |
+| `guide.mp4` / `poster.jpg` | `guide.en.mp4` / `poster.en.jpg` | 取説ビデオ（6:08、日本語ナレーション）/ Guide video (5:55, English narration) |
+| `narr/*.mp3` | `narr/en/*.mp3` | デモのナレーション音声（各78文）/ Demo narration recordings (78 lines each) |
+
+単体版（日本語のみ）：`simulator.html`（①）、`layout.html`（②）、`datagravity.html`（③）。
+
+### パッケージの作り方 / How the package is built (`tools/`)
+
+- `tools/i18n/`：`demo.html`・`index.html`（日本語が原本）から英語版を生成します。`keys.json` が日本語の文言、`tr/*.tsv` がその英訳です。`python3 build.py` で `*.en.html` を作り、`chapters.py` がビデオの章と長さを入口ページに書き込みます。 / Generates the English pages from the Japanese originals (`keys.json` = source strings, `tr/*.tsv` = translations).
+- `tools/narration/`：ナレーションの録音。日本語は Open JTalk（mei）、英語は Festival（cmu_us_slt_arctic_hts）。`map*.json` が文とファイルの対応です。 / Narration recordings: Open JTalk for Japanese, Festival for English.
+- `tools/video/`：取説ビデオの撮影（Playwright）と音声の合成（ffmpeg）。`node rec2.js ja|en` → `python3 mux.py ja|en`。 / Guide video recorder and muxer.
+- スクリプト内のパスは作成時の作業フォルダーを前提にしています。 / Script paths assume the original working folder.
 
 - `demo.html?full` を開くと、字幕のみで通しデモ（A〜E → ③のツアー）が自動で始まります。
 - 3画面の連動：各画面の「Linked」帯に、③データの発生 → 前処理の場所と遅延 → ① Copilotの提案 → ② 車両での実行 が出ます。
 - 「はじめに」の「通しデモを開始」で、A〜Eを自動再生したあとデータグラビティのツアーへ進みます。
-- ナレーションはブラウザの日本語音声を使います。フォントはネット接続時のみ読み込みます。
+- フォントはネット接続時のみ読み込みます。
 - 車両・道路・数値はすべて説明用の架空のサンプルです。
 
 © Kenscafe

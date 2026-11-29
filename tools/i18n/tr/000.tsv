@@ -1,0 +1,140 @@
+0	AI-Copilot Autonomous Driving Support Demo
+1	Click to open
+2	Click to close
+3	AI-Copilot Autonomous Driving Support · Demo package
+4	①②③ Multiview demo
+5	The Copilot simulator, vehicle system layout and data gravity / power optimization side by side on one screen, driven by one integrated scenario that combines the stories of all three views.
+6	Autonomous driving × external AI-Copilot simulator
+7	Vehicle System Layout
+8	Plays the same scenarios as the simulator and shows, from directly above, what state each part of the car is in. Use the controls above to switch scenarios and inject events.
+9	Uses the cockpit dashboard layout as is (top panel + six large displays, color rules, three authority modes, approval gate) to show a level 4 autonomous car working with an external AI-Copilot that supports driving remotely. All vehicles, roads and numbers are fictional samples.
+10	Switch views
+11	Back to the start page (guide video)
+12	⌂ Start
+13	Introduction
+14	① Copilot Simulator
+15	② Vehicle System Layout
+16	③ Data Gravity / Power Optimization
+17	①②③ Multiview
+18	Simulation controls
+19	❚❚ Pause
+20	Restart
+21	Play
+22	🔊 Narration off
+23	Auto-operate per script
+24	Continuous play
+25	Load scenario…
+26	Copy script as JSON
+27	Occupant
+28	Take over driving
+29	Inject
+30	Cut the link
+31	Dirty the camera
+32	Debris ahead
+33	Scenario link
+34	①
+35	②
+36	③
+37	③ Data source
+38	③ Ingest · pre-process
+39	External AI-Copilot → ① proposal
+40	② Executed by the car
+41	Autonomous car and external AI-Copilot dashboard
+42	Top: the autonomous driving settings panel; below it six large displays. Top left: speed and perception. Top center: vehicle systems and warnings. Top right: external AI-Copilot. Bottom left: coordination timeline. Bottom center: distributed system diagram. Bottom right: authority mode and system health.
+43	!-- ========== 1: Top panel ========== --
+44	MID
+45	Center
+46	!-- ========== 2: Primary driving display (speed + perception) ========== --
+47	!-- ========== 3: Vehicle systems / warnings ========== --
+48	!-- ========== 4: External AI-COPILOT ========== --
+49	Remote driving support center
+50	!-- ========== 5: Timeline ========== --
+51	Coordination timeline
+52	On-board AD
+53	External AI-Copilot
+54	Vehicle systems
+55	Caution
+56	Event
+57	Awaiting approval
+58	Hand-over of information
+59	Authority mode (tap to switch)
+60	The occupant always has the final say
+61	The external AI proposes, monitors and assists. A command to move the car
+62	executes only after the approval gate and the on-board AD safety check (2-of-3 vote).
+63	Scenarios play automatically per their scripts, and the occupant’s approvals, rejections and take-overs follow the script too (turn off “Auto-operate per script” to operate them yourself). Press “Narration” to turn audio on; the scenario waits until each line finishes. On narrow screens the diagram scrolls sideways. You can press the AI screen’s Approve / Reject, the authority mode, MASTER CAUT / WARN (press to clear) and the take-over prompt. Space key plays / pauses.
+64	About this diagram
+65	The car version of the aircraft system layout. It shows where the sensors, on-board AD, drive and communications sit and how they connect to the external AI-Copilot. The state shown on each card follows the simulation.
+66	Top view of a car facing right: LiDAR on the roof, camera behind the windshield, radars at the corners and front/rear, three on-board AD computers in the center, the battery under the floor, front and rear motors, the in-vehicle network, and a 5G link from the roof antenna to the external AI-Copilot. Numbered cards around it explain each function.
+67	The layout is simplified for explanation and differs from a real car.
+68	How to read the screen
+69	Top panel (AD settings)
+70	Windows for set speed, gap, lane and automation level, plus ACC / LKA / AD buttons. The external AI’s suggested value (e.g. AI 80) sits next to the setting in another color and never overwrites it.
+71	Primary driving display: speed + perception
+72	Left: speedometer and automation state. Right: the perceived surroundings seen from above. Green is the on-board AD’s planned path, the cyan dotted line is the external AI’s proposed path. Bottom: a route profile for the next 2 km.
+73	Vehicle systems / warnings
+74	Front and rear motor output, battery, brakes and more. The caution list below shows actions such as “AI monitoring” or “Camera excluded from vote”.
+75	External AI-Copilot display
+76	Proposals from the remote support center, with effect, rationale, confidence and a response deadline. The occupant presses Approve or Reject. When the link drops, proposals are voided automatically.
+77	Four lanes: occupant, on-board AD, external AI and vehicle systems. The last two minutes show who noticed what, who handed it to whom, and what is being waited on.
+78	Distributed system
+79	A 2-of-3 vote across camera, LiDAR and radar; the in-vehicle network for drive, braking and steering; and the external AI over 5G / V2X. The line from the external AI to the on-board AD passes an approval gate.
+80	Authority mode and health
+81	Three levels: manual, assist and auto. In assist, “the AI proposes and a person approves”. In auto the AI executes only routine operations; anything non-routine, such as crossing the center line, always waits for a person’s approval.
+82	Five scenarios
+83	Lane change for road works
+84	The external AI learns of the closure first over V2X and proposes an early lane change. Even if rejected, the on-board AD avoids it with its own sensors.
+85	Sensor degradation in heavy rain
+86	Camera excluded → continue on 2-of-3 → take-over request on leaving the ODD. If nobody takes over within 15 seconds, the car stops on the shoulder (MRM).
+87	Link loss
+88	Even with the 5G link down, the on-board AD alone finds the tail of the traffic jam and slows down. Logs sync after reconnecting.
+89	Passing a stopped truck
+90	The on-board AD asks for remote assistance in a situation it cannot judge. Crossing the center line to pass is non-routine, so a person must approve even in AUTO.
+91	Passing on a mountain road
+92	The external AI learns of an oncoming truck beyond the line of sight and proposes waiting at the turnout ahead. If it is too late, the car stops face to face and reverses to the turnout once approved (if rejected, it asks the other vehicle over V2V to reverse).
+93	Color rules
+94	Normal · active
+95	AI proposal · AI action
+96	Occupant’s target value
+97	Warning
+98	A demo that shows an autonomous car working with an external AI-Copilot across three views
+99	It applies the cockpit dashboard spec (top panel + six large displays, color rules, three authority modes, approval gate) directly to an autonomous car, and uses automatic scenario playback with narration to explain how the car, the on-board AD and the remote driving-support AI share the roles.
+100	▶ Start the full demo (with narration)
+101	▶ Start the full demo (captions only)
+102	: plays scenarios A, B, D and E automatically per their scripts (under 3 minutes each)
+103	: scenario C (link loss) is shown on the layout view, where you can see what happens in which part of the car
+104	: finally, a tour (12 steps) of where the external AI processes data and how much of that power renewable energy can cover
+105	About 12–15 minutes in total (depending on narration speed). Switching tabs stops the full demo, and you can then operate each view freely.
+106	① SIMULATOR · 5 SCENARIOS
+107	Copilot Simulator
+108	Speed and perception, vehicle systems, the external AI-Copilot’s proposals and approvals, the coordination timeline, the distributed system and authority modes. Five scenarios: road works, heavy rain with sensor degradation, link loss, passing a stopped vehicle, and passing on a mountain road.
+109	Open
+110	② VEHICLE LAYOUT · LIVE
+111	Looking down on the car, it shows the position and state of the camera, LiDAR, radar, on-board AD ×3, motors, battery, in-vehicle network, and the external AI linked over 5G / V2X. It runs the same scenarios as ①.
+112	③ DATA GRAVITY / POWER · EXTERNAL SIDE
+113	Data Gravity / Power Optimization
+114	Where should ADAS data generated outside the car be ingested and pre-processed: at the edge, in a regional DC or in the central cloud? Switch placement policies and scenarios to see the balance between latency, links and compute. It then calculates the power that placement draws and the share of renewable energy, and layers on power optimization that makes the most of renewables.
+115	How the three views connect
+116	The same scenario runs through all three views. In ③ data from outside the car is ingested, the external AI-Copilot builds a proposal, it reaches the car over 5G / V2X, the on-board AD in ② checks it is safe, and the occupant approves it in ① before it is executed. The “Linked” bar above ①②③ shows where in this flow the current proposal has passed.
+117	Relationship of the three views
+118	From left to right: ③ data generation and pre-processing, the external AI-Copilot, 5G/V2X, ② on-board AD, and ① cockpit approval. ADAS clips recorded after driving flow back to ③.
+119	③ DATA GRAVITY · Outside the car
+120	② VEHICLE LAYOUT
+121	① SIMULATOR · COCKPIT
+122	Roadside · intersection sensors
+123	Vehicle ADAS clips
+124	Weather · traffic information
+125	Ingest · pre-process
+126	Edge MEC · regional DC
+127	Central cloud
+128	Latency · links · compute
+129	Assess the situation
+130	and build a proposal
+131	5G / V2X antenna
+132	On-board AD ×3
+133	Confirm safety by vote
+134	AI proposal card · approval gate
+135	Approve · reject · take over
+136	Approve
+137	Proposal
+138	Video and sensor logs recorded after driving (ADAS clips) return to ③ as data and feed the next decision
+139	In-car sensors → on-board AD → driving

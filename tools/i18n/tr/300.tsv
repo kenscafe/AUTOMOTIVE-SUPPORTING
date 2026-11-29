@@ -1,0 +1,150 @@
+300	Stopped vehicle detected
+301	E Passing on a mountain road
+302	Mountains · turnout / reversing
+303	Curve
+304	Oncoming truck detected
+305	Face to face with oncoming vehicle
+306	OK for oncoming to pass
+307	Cannot pass · stopping
+308	Reverse
+309	Reverse ${back} m to the turnout
+310	Rearward under 10 km/h · no following vehicles · oncoming truck stopped
+311	Rear camera / ultrasonic / road geometry data / V2V with oncoming vehicle
+312	Ask the oncoming truck to reverse (V2V)
+313	Turnout 40 m behind the truck · driver agreed
+314	Oncoming truck reversing
+315	Resume driving
+316	Oncoming truck pulled into the turnout
+317	Passed · resuming driving
+318	Passed · moving off
+319	Passing complete
+320	Waiting time added to the trip log · shared with following vehicles
+321	Arrived at the turnout
+322	Oncoming vehicle out of sight
+323	Large oncoming truck beyond the curve
+324	Roadside sensor (V2I) · about 290 m ahead · coming downhill at 25 km/h
+325	Wait in turnout
+326	Pull into the turnout ahead and wait
+327	Avoids the 300 m section where passing is impossible · wait about 25 s
+328	Roadside sensor (V2I) / oncoming vehicle position (probe) / road width data 3.6 m
+329	We are driving on the expressway in level 4 automated mode. The external AI-Copilot watches over the car remotely and only gives advice.
+330	From the road operator’s V2X information, the external AI learned first that a lane closure for road works begins in the center lane 1.2 kilometers ahead.
+331	It proposes a lane change to the left lane. The effect, the rationale and the confidence arrive with it. The occupant decides.
+332	The occupant approved. The on-board AD checks the left lane is safe before changing lanes.
+333	Even if it had not been approved, the on-board AD would have found the closure with its own sensors and avoided it. The external AI is an adviser that makes things earlier and smoother.
+334	We are past the closure. The external AI proposes returning to the original lane and speed.
+335	The occupant approves, and we move back to the center lane.
+336	A proposal from the external AI becomes vehicle motion only after passing the approval gate and the on-board AD’s safety check.
+337	We are driving on an expressway in level 4 automated mode, with rain clouds approaching.
+338	From weather data the external AI predicts heavy rain, and proposes slowing down and leaving a longer gap.
+339	The occupant approved. Speed drops to 70 kilometers per hour with a longer gap.
+340	The rain is degrading what the camera can see. The on-board AD uses three sensors, the camera, lidar and radar, by majority vote.
+341	It drops the camera from its decisions and keeps driving on two channels, lidar and radar.
+342	The lidar degrades too, and the car is outside its design conditions for automated driving. The car asks the occupant to take over. Without a response within 15 seconds, the car stops on the shoulder by itself.
+343	The occupant took the wheel and took over driving. The external AI switches to display only.
+344	The rain eases and the sensors recover. The external AI reports that automated driving can resume.
+345	The occupant approved, and automated driving resumed.
+346	We are driving on the expressway at level 4. The car is connected to the external AI-Copilot over a 5G link.
+347	The external AI spots a traffic jam ahead and proposes slowing down early.
+348	Link latency is starting to rise. The occupant has not answered the proposal yet.
+349	The link is down. The external AI’s proposal is voided automatically, and the car keeps driving on the on-board AD alone.
+350	The on-board sensors find the tail of the jam by themselves and slow down. Safety does not depend on the external AI.
+351	The link is back. The external AI syncs the records from the outage and resumes its advice.
+352	It proposes changing to the faster-moving right lane.
+353	The occupant approves, and we move to the right lane.
+354	We are driving through town in automated mode. A truck is stopped in our lane, unloading.
+355	Passing it means crossing the center line. The on-board AD does not decide this on its own; it stops and asks for outside assistance.
+356	The external AI also uses intersection cameras and proposes a safe way to cross over. It is a non-routine maneuver, so a person must approve even in AUTO.
+357	The occupant approved. Even so, the car moves only after the on-board AD confirms the oncoming car has passed.
+358	The pass is complete and we are back in our lane. The external AI confirms completion too.
+359	We are driving in automated mode on a narrow mountain road. Curves continue ahead, with only about 80 meters of visibility.
+360	From a roadside sensor beyond the curve, the external AI learned first that a large truck is coming downhill. The car’s sensors cannot see it yet.
+361	The road is too narrow to pass, so the AI proposes waiting at the turnout ahead.
+362	This time the occupant decided to wait and see, and declined the proposal.
+363	The oncoming truck appears from beyond the curve. Passing is impossible, so the on-board AD stops by itself and asks for outside assistance.
+364	The external AI proposes reversing to the turnout. Reversing is non-routine, so a person must approve even in AUTO.
+365	The occupant approved. Watching the rear camera, the car slowly backs up to the turnout.
+366	The truck has gone by. The car returns to the center of the road and resumes driving.
+367	The truck backed into the turnout behind it for us. We resume driving.
+368	Switch to ${a.mode}
+369	The JSON content is not an object
+370	must be one of ${SCN.map(s=
+371	)}
+372	(array of narration) is missing
+373	narration[${i}]:
+374	is missing
+375	(seconds),
+376	(proposal name) or
+377	(event name): one of these is required
+378	must be an array
+379	actions[${i}]
+380	must be approve / reject / take / mode
+381	Loaded script: ${bk.title || sc.name}
+382	AI ${p.vSet}
+383	AI ${laneName(p.lane)}
+384	· rain
+385	km/h · reversing
+386	Str
+387	Occupant driving
+388	Minimal risk stop
+389	Reversing automatically · rear camera
+390	Automated · no occupant monitoring needed
+391	Primary driving display · speed / AD state
+392	Rock wall
+393	Valley side
+394	Oncoming lane
+395	AI: oncoming
+396	── Visibility 80 m · blind curve ──
+397	City street · 2 lanes
+398	Mountains · width 3.6 m
+399	 lane
+400	} · ${S.objs.filter(o=
+401	120).length} objects around
+402	${p.vSet} AI
+403	Perception · route
+404	Basis: ${p.basis}
+405	Confidence
+406	Approval needed
+407	}${Math.ceil(left)}s left
+408	Display only (MANUAL)
+409	AUTO executes in ${Math.max(0,Math.ceil(3-(S.t-p.created)))}s
+410	Approve → execute
+411	AUTO execute
+412	Void: link down
+413	No proposals
+414	Link down · not accepting proposals
+415	Monitoring 412 vehicle channels, V2X, traffic and weather remotely
+416	The car keeps driving safely on the on-board AD alone
+417	0.4 s ago
+418	${(S.t - S.link.lostAt).toFixed(0)} s ago
+419	Data monitored
+420	Inference
+421	Last update
+422	Remote · cloud
+423	External AI-Copilot display
+424	Normal
+425	Degraded
+426	Excluded
+427	Display
+428	Telemetry (5G)
+429	Occupant · final authority
+430	External · advice · monitoring
+431	Proposals · warnings ~ 5G / V2X ~
+432	Approval · instruction
+433	On-board AD · perception ×3 · vote
+434	Drive commands
+435	Only after approval
+436	A/B redundant
+437	Front/rear motors ${S.kw
+438	Regen
+439	Braking ${(-S.acc).toFixed(1)} m/s²
+440	Electric brakes ×2
+441	Dual system ${(S.steer
+442	SOC ${S.soc.toFixed(0)}% normal
+443	RTK · HD map
+444	Command
+445	AI proposal
+446	Data flow
+447	Approval gate
+448	AI display only
+449	AI proposes · person approves
