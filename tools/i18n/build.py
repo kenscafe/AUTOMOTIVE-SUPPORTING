@@ -32,12 +32,15 @@ s=must(s,"(t.length*0.17+2.5)","(t.length*0.085+2.5)")
 s=must(s,"(st.text.length*0.12 + 3)","(st.text.length*0.06 + 3)")
 s=must(s,'href="index.html"','href="index.en.html"')
 s=must(s,'<a href="demo.en.html" class="lang" hreflang="en" lang="en" data-lang title="Switch to English">🌐 English</a>','<a href="demo.html" class="lang" hreflang="ja" lang="ja" data-lang title="日本語に切り替え">🌐 日本語</a>')
+for a_,b_ in [('⬇ ダウンロード','⬇ Download'),('デモパッケージ（ZIP）をダウンロードして、自分のパソコンで実行できます','Download the demo package (ZIP) to run it on your own computer')]: s=must(s,a_,b_)
 open(L+'demo.en.html','w').write(s)
 # ---- index
 s=tx(open(L+'index.html').read())
 s=s.replace('<html lang="ja">','<html lang="en">')
 s=must(s,'<a class="lang" href="index.en.html" hreflang="en" lang="en" title="Switch to English">🌐 English</a>','<a class="lang" href="index.html" hreflang="ja" lang="ja" title="日本語に切り替え">🌐 日本語</a>')
 for x,y in [('demo.html','demo.en.html'),('multiview.html','multiview.en.html'),('guide.mp4','guide.en.mp4'),('poster.jpg','poster.en.jpg')]: s=s.replace(x,y)
+for a_,b_ in [('デモパッケージをダウンロード（ZIP・約35MB）','Download the demo package (ZIP, about 35 MB)'),('デモパッケージをダウンロード','Download the demo package'),('自分のパソコンでオフラインのまま動きます。ZIPを展開し、','Runs offline on your own computer. Unzip it and double-click '),('をダブルクリックして開いてください（日本語・English・取説ビデオ・ナレーション入り）。インストールは要りません。',' (English for the English version). Japanese and English, guide videos and narration included. Nothing to install.')]: s=must(s,a_,b_)
+s=must(s,'double-click <b>index.html</b>  (English for the English version).','double-click <b>index.en.html</b> (index.html for Japanese).')
 open(L+'index.en.html','w').write(s)
 import os
 if os.path.exists('video2/en/meta.json'):

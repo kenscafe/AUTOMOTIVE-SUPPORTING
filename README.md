@@ -15,6 +15,12 @@ A mock-up of a level 4 autonomous car working with an external AI-Copilot that s
 | `guide.mp4` / `poster.jpg` | `guide.en.mp4` / `poster.en.jpg` | 取説ビデオ（6:08、日本語ナレーション）/ Guide video (5:55, English narration) |
 | `narr/*.mp3` | `narr/en/*.mp3` | デモのナレーション音声（各78文）/ Demo narration recordings (78 lines each) |
 
+### ダウンロード版 / Downloadable package
+
+`download/ai-copilot-demo.zip`（約35MB）をダウンロードし、展開して `index.html`（English: `index.en.html`）をダブルクリックすると、自分のパソコンでオフラインのまま動きます。入口ページの「Download」とデモ画面の「⬇ ダウンロード」からも取得できます。動画や音声がファイルから再生されない環境向けに、ローカルサーバーを起動する `start-windows.bat` / `start-mac.command` / `start-linux.sh`（Python 3）も入っています。ZIP は `sh tools/package/build_zip.sh` で作り直せます。
+
+Download `download/ai-copilot-demo.zip` (about 35 MB), unzip it and double-click `index.en.html` to run it offline on your own computer. It is also linked from "Download" on the start page and "⬇ Download" in the demo. Start scripts for a local server (Python 3) are included for browsers that block media from files. Rebuild the ZIP with `sh tools/package/build_zip.sh`.
+
 単体版（日本語のみ）：`simulator.html`（①）、`layout.html`（②）、`datagravity.html`（③）。
 
 ### パッケージの作り方 / How the package is built (`tools/`)

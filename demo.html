@@ -278,6 +278,7 @@ body[data-view="all"] .green .gKpi b { font-size: 17px; }
     <a href="#layout" data-view="layout">② 車両システム配置図</a>
     <a href="#gravity" data-view="gravity">③ データグラビティ/電力最適化</a>
     <a href="#all" data-view="all">①②③ 同時表示</a>
+    <a href="download/ai-copilot-demo.zip" class="dlTab" download title="デモパッケージ（ZIP）をダウンロードして、自分のパソコンで実行できます">⬇ ダウンロード</a>
     <a href="demo.en.html" class="lang" hreflang="en" lang="en" data-lang title="Switch to English">🌐 English</a>
   </nav>
 
@@ -2403,7 +2404,8 @@ render();
 <script>window.__initView();</script>
 
 <style>.tabs a.home{color:var(--cyan);margin-right:6px}</style>
-<style>.tabs a.lang{margin-left:auto;color:var(--fg);border:1px solid var(--shell-hi);border-radius:8px;margin-bottom:4px}</style>
+<style>.tabs a.dlTab{margin-left:auto;color:var(--cyan)}.tabs a.dlTab+a.lang{margin-left:0}.tabs a.lang{margin-left:auto;color:var(--fg);border:1px solid var(--shell-hi);border-radius:8px;margin-bottom:4px}</style>
+<script>(function(){const d=document.querySelector('.tabs a.dlTab');if(!d)return;if(location.protocol==='file:'){d.remove();return;}fetch(d.getAttribute('href'),{method:'HEAD'}).then(r=>{if(!r.ok)d.remove();}).catch(()=>d.remove());})();</script>
 <script>document.addEventListener('click',e=>{const a=e.target.closest('a[data-lang]');if(!a)return;e.preventDefault();location.href=a.getAttribute('href').split(/[?#]/)[0]+location.search+location.hash;},true);</script>
 <script>if(/[?&]full\b/.test(location.search)){setTimeout(()=>{const b=document.querySelector('button[data-full="mute"]');b&&b.click();},400);}</script>
 <script>(function(){
